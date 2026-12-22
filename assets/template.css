@@ -42,9 +42,18 @@ footer{background:#0b1628;color:#c3ccd9;font-size:16px;padding:0 var(--g) 40px}
 footer div{max-width:1360px;margin:auto;border-top:1px solid #33435e;padding-top:32px;display:flex;flex-wrap:wrap;gap:16px 40px}
 footer span{margin-left:auto}
 footer a:focus-visible{outline-color:#00c2b8}
+.list{padding:24px var(--g) clamp(80px,9vw,140px);max-width:1504px;margin:auto}
+.list>a{display:inline-flex;align-items:center;min-height:44px;margin-bottom:clamp(36px,7vh,80px)}
+.list ul{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:56px clamp(24px,3vw,48px)}
+.list li{display:flex;flex-direction:column;align-items:flex-start}
+.list img{display:block;width:100%;height:auto;border:1px solid #d3d5d6}
+.list h2{font-size:clamp(24px,2vw,30px);line-height:1.15;letter-spacing:-.03em;font-weight:600;margin:24px 0 6px}
+.list li p{margin-bottom:20px}
+.list .btn{margin-top:auto}
 @media(max-width:900px){
   .top,.use>div{grid-template-columns:minmax(0,1fr)}
   .intro{padding:16px var(--g) 48px;gap:32px}
+  .list{padding-top:16px}
   .sheet{padding:40px var(--g)}
   .sheet img{width:min(100%,460px)}
   .logo{height:28px}

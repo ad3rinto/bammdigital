@@ -15,7 +15,7 @@
   frame.addEventListener('load', () => {
     if (!waiting) return;
     ready();
-    $('sent-to').textContent = 'We’re also emailing it to ' + $('email').value.trim() + '. If it’s not there in a few minutes, check your spam folder.';
+    $('sent-to').textContent = 'We’re also emailing a download link to ' + $('email').value.trim() + '. If it’s not there in a few minutes, check your spam folder.';
     form.hidden = true;
     $('done').hidden = false;
     $('done').focus();
