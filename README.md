@@ -18,7 +18,7 @@ To preview locally, run `python3 -m http.server` in this folder and open http://
 
 ## Template pages
 
-Every template page posts to one form, "Blog templates" (263552386698070), in the Bammdigital Jotform account. It stores the address and which template was asked for, then sends one email that links to `/your-templates/`. The email is the same for every template, so nobody can use the form to send their own text or links from Bammdigital.
+Every template page posts to one form, "Blog templates" (263552386698070), in the Bammdigital Jotform account. It stores the address and which template was asked for, then sends one email that links to `/your-templates/`. After sending, the reader sees Jotform's own page, so a human check or an error is never hidden. The email is the same for every template, so nobody can use the form to send their own text or links from Bammdigital.
 
 To add a template: copy `stock-check/` to a new folder, change the wording, the PDF, `preview.jpg` and the `q6_template` value, then add the template to `your-templates/index.html`. Jotform doesn't need to change.
 
