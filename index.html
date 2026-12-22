@@ -1,463 +1,211 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BAMM Digital</title>
-    <meta
-      name="description"
-      content="BAMM Digital helps teams simplify operations, modernize systems, and deliver thoughtful digital transformation."
-    />
-    <link rel="icon" type="image/svg+xml" href="/assets/bamm-logo.svg" />
-    <link rel="shortcut icon" href="/assets/bamm-logo.svg" />
-    <style>
-      :root {
-        color-scheme: light;
-        --bg: #f4efe8;
-        --surface: #fffcf7;
-        --surface-soft: #f7efe2;
-        --text: #121826;
-        --muted: #5b6470;
-        --accent: #0f172a;
-        --accent-soft: #8dd1c6;
-      }
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Bammdigital: systems integration and AI for UK businesses</title>
+<meta name="description" content="Bammdigital connects the software your business already pays for, then puts AI on the work that’s left. It starts with the Ops Audit.">
+<link rel="canonical" href="https://bammdigital.co.uk/">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1628">
+<meta property="og:type" content="website"><meta property="og:url" content="https://bammdigital.co.uk/"><meta property="og:title" content="Bammdigital: systems integration and AI for UK businesses"><meta property="og:description" content="Bammdigital connects the software your business already pays for, then puts AI on the work that’s left. It starts with the Ops Audit."><meta property="og:image" content="https://bammdigital.co.uk/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Bammdigital base: navy #0b1628, navy-2 #13233d, paper #f5f4ef, teal #00c2b8, teal text #00756f. Manrope; JetBrains Mono for figures. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:#00c2b8;color:#0b1628}
+a{color:inherit}h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}ul,ol{list-style:none}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.num{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{width:min(1360px,100% - 2*var(--g));margin-inline:auto}
+:root{--g:clamp(20px,4.4vw,72px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:4px;border:0;font:700 16px/1 Manrope,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;background:var(--bb,#00c2b8);color:var(--bf,#0b1628);transition:background .2s,color .2s}
+.btn:hover{background:var(--bh,#4fdcd3)}
+.txt{white-space:nowrap;font-weight:700;text-underline-offset:5px;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:44px}
+.txt:hover{text-decoration-thickness:3px}
+:is(a,button,input,select,summary,label:has(:focus-visible)):focus-visible{outline:3px solid var(--fo,#00c2b8);outline-offset:3px}
+.logo{height:32px;width:auto;display:block}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:18px;height:18px;margin-top:.25em;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 100% no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+@media(max-width:560px){body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+/* Assembly: the 3D scene is the one bold thing. Everything after it is large type on flat ground. */
+body{background:#0b1628;color:#f5f4ef;color-scheme:light}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.nogl #gl{display:none}
+.nogl::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 70% at 72% 45%,#1e3a5f,#0b1628)}
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,color .3s}
+header.on{background:#f5f4ef;color:#0b1628}
+header:not(.on):not(.dk){background:linear-gradient(#0b1628 55%,rgba(11,22,40,0))}
+header.dk{background:#0b1628}
+header .wrap{display:flex;align-items:center;gap:32px;height:80px}
+header nav{margin-left:auto;display:flex;gap:30px;font-size:16px;font-weight:600}
+header nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+header .btn{min-height:46px;padding:0 20px}
+main{position:relative;z-index:1}
+.st{min-height:135vh;pointer-events:none;display:flex;align-items:flex-end;padding-bottom:clamp(40px,9vh,96px)}
+.st:first-child{min-height:100svh}
+.st :is(a,h1,h2,p){pointer-events:auto}
+h1{font-size:clamp(54px,9.4vw,158px);line-height:.9;letter-spacing:-.058em;font-weight:600}
+.st h2{font-size:clamp(42px,6vw,100px);line-height:.95;letter-spacing:-.05em;font-weight:600;max-width:8.4em}
+.st p{font-size:clamp(18px,1.55vw,23px);line-height:1.45;max-width:29em;color:#d5dbe5;margin-top:26px}
+.st .go{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:32px}
+.solid{position:relative;background:#f5f4ef;color:#0b1628;--fo:#00756f}
+.sec{padding-block:clamp(88px,13vw,200px)}
+.solid h2,.end h2{font-size:clamp(40px,6vw,100px);line-height:.95;letter-spacing:-.05em;font-weight:600}
+.aud{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,6vw,110px);align-items:end}
+.aud p{font-size:clamp(18px,1.55vw,22px);line-height:1.5}
+.prn{--bb:#0b1628;--bf:#fff;--bh:#1e3a5f}.prn .btn{margin-top:26px}
+.kit{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,6vw,100px) clamp(24px,3vw,48px);margin-top:clamp(56px,7vw,110px)}
+.kit>div:nth-child(1){grid-column:1/8}.kit>div:nth-child(2){grid-column:8/13;align-self:end}.kit>div:nth-child(3){grid-column:1/6}.kit>div:nth-child(4){grid-column:6/13;align-self:end}
+.kit svg{width:100%;height:auto;display:block;background:#e6e5dd}
+.kit h3{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.03em;line-height:1.15;margin:20px 0 6px}.kit p{max-width:32em;color:#3d4a5e}
+.kit text{font:600 15px Manrope,sans-serif;fill:#0b1628}.kit .m{font-family:"JetBrains Mono",monospace;font-weight:500}
+.log{background:#00c2b8;color:#0b1628;--fo:#0b1628}
+.log h2{max-width:10em}
+.log .in{max-width:34em;margin-top:26px;font-size:20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;border-top:2px solid #0b1628;padding:clamp(18px,2vw,30px) 0;font-size:clamp(20px,2.7vw,42px);letter-spacing:-.03em;line-height:1.15;font-weight:600}
+.row .num{letter-spacing:-.05em;font-weight:500}
+.rows{margin-top:clamp(48px,6vw,96px)}
+.row.t{font-size:clamp(34px,6vw,100px);letter-spacing:-.05em;line-height:1;border-top-width:6px;padding-top:clamp(24px,3vw,44px)}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,44px);margin-top:clamp(56px,7vw,110px)}
+.how li{display:flex;flex-direction:column}
+.how svg{width:100%;height:auto;margin-bottom:26px}
+.how h3{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.03em;margin-bottom:8px}.how p{color:#3d4a5e}
+.me{padding-top:0}
+.me blockquote{margin:0;font-size:clamp(28px,4vw,66px);line-height:1.1;letter-spacing:-.04em;font-weight:600;max-width:19em;text-wrap:pretty}
+.me p{margin-top:32px;font-size:20px}
+#faq{scroll-margin-top:40px}
+.faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,110px);padding-top:0}
+.faq details{border-top:1px solid #0b1628}.faq details:last-child{border-bottom:1px solid #0b1628}
+.faq summary{font-size:clamp(20px,1.7vw,25px);font-weight:600;letter-spacing:-.02em;padding:24px 0;line-height:1.3}
+.faq details p{padding:0 40px 28px 0;color:#3d4a5e;max-width:40em}
+.end{min-height:100svh;display:flex;align-items:flex-end;padding:110px 0 clamp(40px,7vh,72px);scroll-margin-top:-80px}
+.end .wrap{display:grid;gap:clamp(36px,7vh,80px)}
+.end .l{align-self:end}.end .l p{margin-top:22px;color:#d5dbe5;max-width:26em;font-size:20px}
+.end h2{max-width:6em}.ml{display:flex;flex-wrap:wrap;align-items:center;gap:22px 40px;border-top:2px solid #f5f4ef;padding-top:clamp(24px,3.4vh,36px)}
+.ad{font-size:clamp(32px,5.2vw,92px);letter-spacing:-.05em;line-height:1.05;font-weight:600;text-decoration-thickness:3px;text-underline-offset:.14em;text-decoration-color:#00c2b8}.ad:hover{color:#4fdcd3}.ml .btn{margin-left:auto}
+footer{position:relative;z-index:1;background:#0b1628;color:#c3ccd9;padding:48px 0 40px;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center}footer .logo{color:#f5f4ef}footer span:last-child{margin-left:auto}footer i{font-style:normal;color:#00c2b8}
+@media(max-width:900px){header nav{display:none}header .btn{margin-left:auto}header .wrap{height:68px}
+.st h2,.st p{max-width:none}.st{padding-bottom:36px}
+.ml .btn{margin-left:0}.aud,.faq{grid-template-columns:minmax(0,1fr)}.kit>div:nth-child(n){grid-column:1/-1}.how{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+.end{padding-top:56vh}.logo{height:28px}footer span:last-child{margin-left:0}}
+@media(max-width:480px){.how{grid-template-columns:minmax(0,1fr);row-gap:36px}.how li{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:22px;align-content:start}.how svg{grid-row:1/3;margin:0}header .btn{padding:0 15px;font-size:15px}}
+</style></head><body>
+<canvas id="gl" role="img" aria-label="Nine blocks named after business tools, assembling into the Bammdigital logo as you scroll"></canvas>
+<header id="hd"><div class="wrap"><a href="#top" aria-label="Bammdigital home"><svg class="logo" viewBox="0 0 186 58" role="img" aria-label="Bammdigital"><rect x="0" y="0" width="10" height="10" rx="1" fill="currentColor"/><rect x="12" y="0" width="10" height="10" rx="1" fill="currentColor"/><rect x="0" y="12" width="10" height="10" rx="1" fill="currentColor"/><rect x="24" y="12" width="10" height="10" rx="1" fill="currentColor"/><rect x="0" y="24" width="10" height="10" rx="1" fill="currentColor"/><rect x="0" y="36" width="10" height="10" rx="1" fill="currentColor"/><rect x="24" y="36" width="10" height="10" rx="1" fill="currentColor"/><rect x="0" y="48" width="10" height="10" rx="1" fill="currentColor"/><rect x="12" y="48" width="10" height="10" rx="1" fill="currentColor"/><rect x="12" y="24" width="10" height="10" rx="1" fill="#00c2b8"/><path fill="currentColor" d="M48.0 34.0V0.0H61.599999999999994Q65.23611111111111 0.0 67.47916666666667 1.4520833333333343Q69.72222222222223 2.9041666666666686 70.76111111111112 5.100000000000001Q71.8 7.295833333333334 71.8 9.538888888888888Q71.8 12.395833333333332 70.51319444444445 14.284722222222221Q69.22638888888889 16.17361111111111 66.98333333333333 16.81111111111111V15.630555555555556Q70.17083333333333 16.291666666666668 71.76458333333333 18.581944444444446Q73.35833333333333 20.87222222222222 73.35833333333333 23.705555555555556Q73.35833333333333 26.75138888888889 72.23680555555555 29.06527777777778Q71.11527777777778 31.379166666666666 68.825 32.68958333333333Q66.53472222222223 34.0 63.06388888888888 34.0ZM54.516666666666666 27.955555555555556H62.40277777777777Q63.701388888888886 27.955555555555556 64.71666666666667 27.400694444444444Q65.73194444444444 26.84583333333333 66.31041666666667 25.84236111111111Q66.88888888888889 24.83888888888889 66.88888888888889 23.469444444444445Q66.88888888888889 22.265277777777776 66.39305555555555 21.320833333333333Q65.89722222222221 20.37638888888889 64.89375 19.821527777777778Q63.890277777777776 19.266666666666666 62.40277777777777 19.266666666666666H54.516666666666666ZM54.516666666666666 13.269444444444446H61.50555555555555Q62.59166666666667 13.269444444444446 63.44166666666666 12.891666666666667Q64.29166666666666 12.51388888888889 64.7875 11.722916666666666Q65.28333333333333 10.931944444444444 65.28333333333333 9.680555555555557Q65.28333333333333 8.122222222222224 64.31527777777778 7.059722222222224Q63.34722222222222 5.997222222222224 61.50555555555555 5.997222222222224H54.516666666666666Z M75.71944444444445 34.0 86.10833333333333 0.0H95.69444444444446L106.08333333333334 34.0H99.47222222222223L90.21666666666667 4.013888888888889H91.44444444444446L82.33055555555556 34.0ZM81.95277777777778 26.916666666666668V20.919444444444444H99.89722222222223V26.916666666666668Z M110.33333333333333 34.0V0.0H116.09444444444443L127.33333333333333 22.572222222222223L138.57222222222222 0.0H144.33333333333331V34.0H138.3361111111111V13.694444444444446L128.46666666666667 34.0H126.19999999999999L116.33055555555555 13.694444444444446V34.0Z M150.94444444444443 34.0V0.0H156.70555555555555L167.94444444444443 22.572222222222223L179.18333333333334 0.0H184.94444444444446V34.0H178.94722222222222V13.694444444444446L169.07777777777778 34.0H166.8111111111111L156.94166666666666 13.694444444444446V34.0Z"/><path fill="currentColor" d="M48.0 58.0V47.5H51.28854166666667Q51.434374999999996 47.5 51.83177083333333 47.50729166666667Q52.229166666666664 47.514583333333334 52.59375 47.565625Q53.82604166666666 47.71875 54.66822916666666 48.44791666666667Q55.510416666666664 49.177083333333336 55.940625 50.29635416666667Q56.37083333333333 51.415625 56.37083333333333 52.75Q56.37083333333333 54.09166666666667 55.940625 55.2109375Q55.510416666666664 56.33020833333333 54.66822916666666 57.055729166666666Q53.82604166666666 57.78125 52.59375 57.934375Q52.229166666666664 57.985416666666666 51.83177083333333 57.99270833333333Q51.434374999999996 58.0 51.28854166666667 58.0ZM49.56041666666666 56.54895833333333H51.28854166666667Q51.53645833333333 56.54895833333333 51.87916666666666 56.534375Q52.221875 56.51979166666667 52.484375 56.47604166666667Q53.28645833333333 56.322916666666664 53.785937499999996 55.779687499999994Q54.28541666666666 55.23645833333333 54.51875 54.44166666666666Q54.75208333333333 53.646875 54.75208333333333 52.75Q54.75208333333333 51.82395833333334 54.51145833333333 51.032812500000006Q54.27083333333333 50.24166666666667 53.77135416666666 49.70572916666667Q53.271874999999994 49.16979166666667 52.484375 49.02395833333333Q52.221875 48.97291666666666 51.875520833333326 48.961979166666666Q51.52916666666666 48.95104166666667 51.28854166666667 48.95104166666667H49.56041666666666Z M62.415625 58.0V47.5H63.93958333333333V58.0Z M74.621875 58.21875Q73.56458333333335 58.21875 72.67500000000001 57.850520833333334Q71.78541666666668 57.48229166666667 71.12916666666668 56.775000000000006Q70.47291666666668 56.067708333333336 70.10833333333335 55.05416666666667Q69.74375 54.040625 69.74375 52.75Q69.74375 51.05104166666666 70.36354166666666 49.8296875Q70.98333333333333 48.608333333333334 72.084375 47.9484375Q73.18541666666667 47.28854166666667 74.621875 47.28854166666667Q76.47395833333334 47.28854166666667 77.57864583333334 48.14895833333333Q78.68333333333334 49.009375 79.08437500000001 50.526041666666664L77.53854166666667 50.803125Q77.21770833333333 49.8625 76.50312500000001 49.30104166666666Q75.78854166666667 48.739583333333336 74.70937500000001 48.73229166666667Q73.59375 48.725 72.85364583333333 49.228125000000006Q72.11354166666668 49.73125 71.74166666666667 50.6390625Q71.36979166666667 51.546875 71.36250000000001 52.75Q71.35520833333334 53.953125 71.72708333333334 54.85364583333333Q72.09895833333334 55.75416666666666 72.84635416666667 56.25729166666666Q73.59375 56.760416666666664 74.70937500000001 56.76770833333333Q75.60625 56.782291666666666 76.2515625 56.435937499999994Q76.89687500000001 56.08958333333333 77.27604166666667 55.41875Q77.65520833333333 54.74791666666667 77.76458333333333 53.770833333333336H75.72291666666668V52.545833333333334H79.38333333333334Q79.39791666666667 52.677083333333336 79.40520833333335 52.892187500000006Q79.41250000000001 53.10729166666667 79.41250000000001 53.165625Q79.41250000000001 54.623958333333334 78.85104166666667 55.76875Q78.28958333333334 56.91354166666667 77.21770833333335 57.56614583333334Q76.14583333333334 58.21875 74.621875 58.21875Z M85.21666666666667 58.0V47.5H86.740625V58.0Z M95.74583333333334 58.0V48.936458333333334H92.253125V47.5H100.7625V48.936458333333334H97.26979166666666V58.0Z M105.39999999999999 58.0 108.81249999999999 47.5H111.00729166666666L114.41979166666665 58.0H112.83749999999999L109.69479166666666 48.41875H110.08854166666666L106.98229166666665 58.0ZM107.17187499999999 55.630208333333336V54.20104166666667H112.65520833333332V55.630208333333336Z M120.07812499999999 58.0V47.5H121.60208333333331V56.563541666666666H126.35624999999999V58.0Z"/></svg></a><nav aria-label="Main"><a href="#audit">Ops Audit</a><a href="#example">Example</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav><a class="btn" href="#contact">Email us</a></div></header>
+<main id="top">
+<section class="st"><div class="wrap"><h1>Nine tools.<br>One system.</h1><p>Bammdigital connects the software you already pay for, then puts AI on the work that’s left.</p><div class="go"><a class="btn" href="#contact">Email us</a><a class="txt" href="#audit">See the Ops Audit</a></div></div></section>
+<section class="st"><div class="wrap"><h2>Every gap is filled by a person.</h2><p>Someone re-keys the order into accounts. Someone chases the invoice. Someone rebuilds Monday’s report. It works until they’re on holiday.</p></div></section>
+<section class="st"><div class="wrap"><h2>First we map it.</h2><p>The Ops Audit follows the work through every tool, puts hours and pounds on each hand-off, and ranks what to fix.</p></div></section>
+<section class="st"><div class="wrap"><h2>Then we connect it.</h2><p>One system feeds all nine. With the joins fixed, AI takes the repeat work: sorting enquiries, drafting replies, matching payments.</p></div></section>
 
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: "Lato", Arial, sans-serif;
-        color: var(--text);
-        background:
-          radial-gradient(
-            circle at top left,
-            rgba(141, 209, 198, 0.3),
-            transparent 28%
-          ),
-          linear-gradient(135deg, #f8f3eb 0%, var(--bg) 48%, #eee4d7 100%);
-      }
-
-      body::before,
-      body::after {
-        content: "";
-        position: fixed;
-        border-radius: 999px;
-        pointer-events: none;
-        filter: blur(2px);
-      }
-
-      body::before {
-        width: 280px;
-        height: 280px;
-        background: rgba(141, 209, 198, 0.16);
-        top: -90px;
-        right: -80px;
-      }
-
-      body::after {
-        width: 220px;
-        height: 220px;
-        background: rgba(15, 23, 42, 0.05);
-        bottom: -80px;
-        left: -60px;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .site {
-        max-width: 1160px;
-        margin: 0 auto;
-        padding: 24px 24px 48px;
-      }
-
-      .nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 8px 0 26px;
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        font-family: "Montserrat", Arial, sans-serif;
-        font-size: 0.9rem;
-        font-weight: 800;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      .brand-mark {
-        display: block;
-        width: 44px;
-        height: 44px;
-        padding: 6px;
-        border-radius: 14px;
-        background: var(--accent);
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 18px;
-        color: var(--muted);
-        font-size: 0.95rem;
-        font-weight: 600;
-      }
-
-      .hero {
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 28px;
-        align-items: center;
-      }
-
-      .copy {
-        max-width: 620px;
-      }
-
-      .eyebrow {
-        margin: 0 0 10px;
-        color: var(--accent);
-        font-size: 0.76rem;
-        font-weight: 800;
-        letter-spacing: 0.24em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        margin: 0 0 14px;
-        font-family: "Montserrat", Arial, sans-serif;
-        font-size: clamp(2.2rem, 4.2vw, 3.4rem);
-        line-height: 1.08;
-      }
-
-      .lead {
-        margin: 0;
-        color: var(--muted);
-        font-size: 1.06rem;
-        line-height: 1.8;
-      }
-
-      .actions {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-top: 24px;
-      }
-
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0.84rem 1.1rem;
-        border-radius: 999px;
-        font-weight: 700;
-        transition:
-          transform 180ms ease,
-          box-shadow 180ms ease;
-      }
-
-      .button:hover {
-        transform: translateY(-1px);
-      }
-
-      .button.primary {
-        background: var(--accent);
-        color: white;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
-      }
-
-      .button.secondary {
-        background: transparent;
-        color: var(--accent);
-        border: 1px solid rgba(15, 23, 42, 0.12);
-      }
-
-      .panel {
-        padding: 24px;
-        border-radius: 28px;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        background: rgba(255, 252, 247, 0.94);
-        box-shadow: 0 24px 70px rgba(15, 23, 42, 0.08);
-        backdrop-filter: blur(14px);
-      }
-
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.42rem 0.7rem;
-        border-radius: 999px;
-        background: var(--surface-soft);
-        color: var(--accent);
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .logo-stack {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        margin-top: 18px;
-      }
-
-      .logo-card {
-        flex: 1;
-        padding: 18px;
-        border-radius: 20px;
-        background: linear-gradient(135deg, var(--accent) 0%, #182338 100%);
-        color: white;
-      }
-
-      .logo-card strong {
-        display: block;
-        font-size: 1rem;
-        margin-bottom: 6px;
-      }
-      .logo-card span {
-        display: block;
-        font-size: 0.92rem;
-        opacity: 0.82;
-      }
-
-      .panel-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        margin-top: 16px;
-      }
-
-      .stat-card {
-        padding: 14px;
-        border-radius: 16px;
-        background: var(--surface-soft);
-      }
-
-      .stat-card strong {
-        display: block;
-        font-size: 1.05rem;
-        margin-bottom: 4px;
-      }
-      .stat-card span {
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .about {
-        margin-top: 28px;
-        padding: 24px;
-        border-radius: 24px;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        background: rgba(255, 252, 247, 0.9);
-      }
-
-      .about h2 {
-        margin: 0 0 8px;
-        font-family: "Montserrat", Arial, sans-serif;
-        font-size: 1.25rem;
-      }
-
-      .about p {
-        margin: 0 0 12px;
-        color: var(--muted);
-        line-height: 1.75;
-      }
-
-      .about-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin-top: 12px;
-      }
-
-      .about-list div {
-        padding: 12px 14px;
-        border-radius: 16px;
-        background: var(--surface-soft);
-      }
-
-      .about-list strong {
-        display: block;
-        margin-bottom: 4px;
-      }
-
-      .services {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-        margin-top: 24px;
-      }
-
-      .service-card {
-        padding: 16px;
-        border-radius: 18px;
-        background: rgba(255, 252, 247, 0.82);
-        border: 1px solid rgba(15, 23, 42, 0.06);
-      }
-
-      .service-card h3 {
-        margin: 0 0 6px;
-        font-size: 0.98rem;
-      }
-
-      .service-card p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.92rem;
-        line-height: 1.6;
-      }
-
-      @media (max-width: 860px) {
-        .hero {
-          grid-template-columns: 1fr;
-        }
-        .services {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (max-width: 640px) {
-        .site {
-          padding: 18px 16px 32px;
-        }
-        .nav {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 10px;
-        }
-        .nav-links {
-          gap: 12px;
-          flex-wrap: wrap;
-        }
-        .panel {
-          padding: 18px;
-        }
-        .panel-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main class="site">
-      <header class="nav">
-        <a class="brand" href="/">
-          <img
-            class="brand-mark"
-            src="/assets/bamm-logo.svg"
-            alt="BAMM Digital logo"
-          />
-          <span>BAMM Digital</span>
-        </a>
-        <nav class="nav-links" aria-label="Primary">
-          <a href="mailto:hello@bammdigital.co.uk">Contact</a>
-          <a href="#about-us">About us</a>
-        </nav>
-      </header>
-
-      <section class="hero">
-        <div class="copy">
-          <p class="eyebrow">Process improvement • Digital transformation</p>
-          <h1>Clarity, momentum, and modern delivery for ambitious teams.</h1>
-          <p class="lead">
-            We help organizations simplify operations, improve the way work
-            flows, and create thoughtful digital experiences that are practical
-            from day one.
-          </p>
-          <div class="actions">
-            <a class="button primary" href="mailto:hello@bammdigital.co.uk"
-              >Let’s talk</a
-            >
-            <a class="button secondary" href="#about-us">About us</a>
-          </div>
-        </div>
-
-        <aside class="panel" aria-label="Company overview">
-          <span class="pill">Strategy-led delivery</span>
-          <div class="logo-stack">
-            <img
-              class="brand-mark"
-              src="/assets/bamm-logo.svg"
-              alt="BAMM Digital logo"
-            />
-            <div class="logo-card">
-              <strong>Thoughtful execution</strong>
-              <span>From process design to digital enablement.</span>
-            </div>
-          </div>
-          <div class="panel-grid">
-            <div class="stat-card">
-              <strong>Process</strong>
-              <span>Streamline how teams work.</span>
-            </div>
-            <div class="stat-card">
-              <strong>Technology</strong>
-              <span>Build practical digital solutions.</span>
-            </div>
-          </div>
-        </aside>
-      </section>
-
-      <section class="about" id="about-us" aria-labelledby="about-title">
-        <h2 id="about-title">About BAMM Digital</h2>
-        <p>
-          BAMM Digital is a boutique consultancy focused on helping
-          organizations simplify complex operations and turn ideas into
-          practical digital progress.
-        </p>
-        <p>
-          We combine process thinking, clear strategy, and thoughtful execution
-          to make transformation feel structured, measurable, and sustainable.
-        </p>
-        <div class="about-list">
-          <div>
-            <strong>What we do</strong>
-            <span>Improve workflows, systems, and day-to-day delivery.</span>
-          </div>
-          <div>
-            <strong>How we work</strong>
-            <span>Blend strategy, clarity, and hands-on implementation.</span>
-          </div>
-          <div>
-            <strong>Who we support</strong>
-            <span>Leaders and teams navigating growth and change.</span>
-          </div>
-          <div>
-            <strong>Our focus</strong>
-            <span>Make transformation practical, calm, and effective.</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="services" aria-label="Services">
-        <article class="service-card">
-          <h3>Operational clarity</h3>
-          <p>
-            Bring focus to complexity with better systems, workflows, and
-            decision-making.
-          </p>
-        </article>
-        <article class="service-card">
-          <h3>Digital enablement</h3>
-          <p>
-            Modernize the essentials so teams can move faster with confidence.
-          </p>
-        </article>
-        <article class="service-card">
-          <h3>Thoughtful growth</h3>
-          <p>
-            Design scalable experiences that support long-term transformation.
-          </p>
-        </article>
-      </section>
-    </main>
-  </body>
-</html>
+<div class="solid" id="solid">
+<section class="sec" id="audit"><div class="wrap">
+<div class="aud"><h2>Start with the Ops Audit</h2><div class="prn"><p>Ten working days inside your operation. You finish with a report you own and a build price based on measured hours.</p><a class="btn" href="#contact">Email us</a></div></div>
+<div class="kit">
+<div><svg viewBox="0 0 760 460" aria-hidden="true" id="k1"></svg><h3>Systems map</h3><p>Every tool, data flow and manual hand-off on one page.</p></div>
+<div><svg viewBox="0 0 520 380" aria-hidden="true" id="k2"></svg><h3>Waste log</h3><p>Each manual task with its hours per week and yearly cost.</p></div>
+<div><svg viewBox="0 0 520 380" aria-hidden="true" id="k3"></svg><h3>Ranked fix list</h3><p>What to connect, automate or drop, in order of payback.</p></div>
+<div><svg viewBox="0 0 760 400" aria-hidden="true" id="k4"></svg><h3>90-day build plan</h3><p>Scope, timeline and a fixed price. Use it with us or anyone else.</p></div>
+</div></div></section>
+<section class="sec log" id="example"><div class="wrap"><h2>Ten hours a week, hiding in plain sight</h2><p class="in">We’re a new business, so there are no borrowed logos here. This is an illustrative waste log for a 12-person service business, laid out the way yours will be.</p>
+<div class="rows"><div class="row"><span>Re-keying website orders into accounts</span><span class="num">3.5 h</span></div><div class="row"><span>Chasing unpaid invoices by email</span><span class="num">2.5 h</span></div><div class="row"><span>Building the Monday report</span><span class="num">2.0 h</span></div><div class="row"><span>Setting up new clients in four tools</span><span class="num">2.0 h</span></div><div class="row t"><span>Every week</span><span class="num">10.0 h</span></div></div></div></section>
+<section class="sec" id="how"><div class="wrap"><h2>Four stages, one owner</h2><ol class="how" id="stages"></ol></div></section>
+<section class="sec me"><div class="wrap"><blockquote>I build the connections between tools. You won’t get a slide deck about them.</blockquote><p><b>Ade Aderinto</b>, founder of Bammdigital</p></div></section>
+<section class="sec faq wrap" id="faq"><h2>Before you email</h2><div>
+<details open><summary>Who is this for?</summary><p>UK businesses turning over £5K to £100K a month, with a small team and too many tools. If your people spend hours moving data between apps, the audit will find it.</p></details>
+<details><summary>What happens after the audit?</summary><p>You get the report and a fixed-price build plan. Build it with us, with someone else or not at all. The report is yours either way.</p></details>
+<details><summary>What does it cost?</summary><p>It depends on the size of your team and how many tools you run. Tell us both by email and we’ll send a fixed quote before any work starts.</p></details>
+<details><summary>Do we need to change our software?</summary><p>Usually not. We connect what you already use and only suggest replacing a tool when the numbers say so.</p></details>
+<details><summary>Where does AI come in?</summary><p>After the integrations. AI needs clean, connected data. On messy systems it just makes faster mistakes.</p></details>
+<details><summary>You’re a new business. Why trust you?</summary><p>You agree the fee before any work starts, the report is yours whoever builds the fix, and every number in it is measured from your own business.</p></details>
+</div></section>
+</div>
+<section class="end" id="contact"><div class="wrap"><div class="l"><h2>Let’s put yours together.</h2><p>Tell us which tools you use and which task eats the most time. If we’re not a fit, we’ll say so.</p></div><div class="ml"><a class="ad" href="mailto:hello@bammdigital.co.uk?subject=Ops%20Audit%20enquiry&amp;body=The%20tools%20we%20use%3A%0A%0AThe%20task%20that%20eats%20the%20most%20time%3A%0A%0AHow%20many%20people%20are%20on%20the%20team%3A%0A">hello@<wbr>bammdigital.co.uk</a><a class="btn" href="mailto:hello@bammdigital.co.uk?subject=Ops%20Audit%20enquiry&amp;body=The%20tools%20we%20use%3A%0A%0AThe%20task%20that%20eats%20the%20most%20time%3A%0A%0AHow%20many%20people%20are%20on%20the%20team%3A%0A">Email us</a></div></div></section>
+</main>
+<footer><div class="wrap"><svg class="logo" viewBox="0 0 186 58" role="img" aria-label="Bammdigital"><rect x="0" y="0" width="10" height="10" rx="1" fill="currentColor"/><rect x="12" y="0" width="10" height="10" rx="1" fill="currentColor"/><rect x="0" y="12" width="10" height="10" rx="1" fill="currentColor"/><rect x="24" y="12" width="10" height="10" rx="1" fill="currentColor"/><rect x="0" y="24" width="10" height="10" rx="1" fill="currentColor"/><rect x="0" y="36" width="10" height="10" rx="1" fill="currentColor"/><rect x="24" y="36" width="10" height="10" rx="1" fill="currentColor"/><rect x="0" y="48" width="10" height="10" rx="1" fill="currentColor"/><rect x="12" y="48" width="10" height="10" rx="1" fill="currentColor"/><rect x="12" y="24" width="10" height="10" rx="1" fill="#00c2b8"/><path fill="currentColor" d="M48.0 34.0V0.0H61.599999999999994Q65.23611111111111 0.0 67.47916666666667 1.4520833333333343Q69.72222222222223 2.9041666666666686 70.76111111111112 5.100000000000001Q71.8 7.295833333333334 71.8 9.538888888888888Q71.8 12.395833333333332 70.51319444444445 14.284722222222221Q69.22638888888889 16.17361111111111 66.98333333333333 16.81111111111111V15.630555555555556Q70.17083333333333 16.291666666666668 71.76458333333333 18.581944444444446Q73.35833333333333 20.87222222222222 73.35833333333333 23.705555555555556Q73.35833333333333 26.75138888888889 72.23680555555555 29.06527777777778Q71.11527777777778 31.379166666666666 68.825 32.68958333333333Q66.53472222222223 34.0 63.06388888888888 34.0ZM54.516666666666666 27.955555555555556H62.40277777777777Q63.701388888888886 27.955555555555556 64.71666666666667 27.400694444444444Q65.73194444444444 26.84583333333333 66.31041666666667 25.84236111111111Q66.88888888888889 24.83888888888889 66.88888888888889 23.469444444444445Q66.88888888888889 22.265277777777776 66.39305555555555 21.320833333333333Q65.89722222222221 20.37638888888889 64.89375 19.821527777777778Q63.890277777777776 19.266666666666666 62.40277777777777 19.266666666666666H54.516666666666666ZM54.516666666666666 13.269444444444446H61.50555555555555Q62.59166666666667 13.269444444444446 63.44166666666666 12.891666666666667Q64.29166666666666 12.51388888888889 64.7875 11.722916666666666Q65.28333333333333 10.931944444444444 65.28333333333333 9.680555555555557Q65.28333333333333 8.122222222222224 64.31527777777778 7.059722222222224Q63.34722222222222 5.997222222222224 61.50555555555555 5.997222222222224H54.516666666666666Z M75.71944444444445 34.0 86.10833333333333 0.0H95.69444444444446L106.08333333333334 34.0H99.47222222222223L90.21666666666667 4.013888888888889H91.44444444444446L82.33055555555556 34.0ZM81.95277777777778 26.916666666666668V20.919444444444444H99.89722222222223V26.916666666666668Z M110.33333333333333 34.0V0.0H116.09444444444443L127.33333333333333 22.572222222222223L138.57222222222222 0.0H144.33333333333331V34.0H138.3361111111111V13.694444444444446L128.46666666666667 34.0H126.19999999999999L116.33055555555555 13.694444444444446V34.0Z M150.94444444444443 34.0V0.0H156.70555555555555L167.94444444444443 22.572222222222223L179.18333333333334 0.0H184.94444444444446V34.0H178.94722222222222V13.694444444444446L169.07777777777778 34.0H166.8111111111111L156.94166666666666 13.694444444444446V34.0Z"/><path fill="currentColor" d="M48.0 58.0V47.5H51.28854166666667Q51.434374999999996 47.5 51.83177083333333 47.50729166666667Q52.229166666666664 47.514583333333334 52.59375 47.565625Q53.82604166666666 47.71875 54.66822916666666 48.44791666666667Q55.510416666666664 49.177083333333336 55.940625 50.29635416666667Q56.37083333333333 51.415625 56.37083333333333 52.75Q56.37083333333333 54.09166666666667 55.940625 55.2109375Q55.510416666666664 56.33020833333333 54.66822916666666 57.055729166666666Q53.82604166666666 57.78125 52.59375 57.934375Q52.229166666666664 57.985416666666666 51.83177083333333 57.99270833333333Q51.434374999999996 58.0 51.28854166666667 58.0ZM49.56041666666666 56.54895833333333H51.28854166666667Q51.53645833333333 56.54895833333333 51.87916666666666 56.534375Q52.221875 56.51979166666667 52.484375 56.47604166666667Q53.28645833333333 56.322916666666664 53.785937499999996 55.779687499999994Q54.28541666666666 55.23645833333333 54.51875 54.44166666666666Q54.75208333333333 53.646875 54.75208333333333 52.75Q54.75208333333333 51.82395833333334 54.51145833333333 51.032812500000006Q54.27083333333333 50.24166666666667 53.77135416666666 49.70572916666667Q53.271874999999994 49.16979166666667 52.484375 49.02395833333333Q52.221875 48.97291666666666 51.875520833333326 48.961979166666666Q51.52916666666666 48.95104166666667 51.28854166666667 48.95104166666667H49.56041666666666Z M62.415625 58.0V47.5H63.93958333333333V58.0Z M74.621875 58.21875Q73.56458333333335 58.21875 72.67500000000001 57.850520833333334Q71.78541666666668 57.48229166666667 71.12916666666668 56.775000000000006Q70.47291666666668 56.067708333333336 70.10833333333335 55.05416666666667Q69.74375 54.040625 69.74375 52.75Q69.74375 51.05104166666666 70.36354166666666 49.8296875Q70.98333333333333 48.608333333333334 72.084375 47.9484375Q73.18541666666667 47.28854166666667 74.621875 47.28854166666667Q76.47395833333334 47.28854166666667 77.57864583333334 48.14895833333333Q78.68333333333334 49.009375 79.08437500000001 50.526041666666664L77.53854166666667 50.803125Q77.21770833333333 49.8625 76.50312500000001 49.30104166666666Q75.78854166666667 48.739583333333336 74.70937500000001 48.73229166666667Q73.59375 48.725 72.85364583333333 49.228125000000006Q72.11354166666668 49.73125 71.74166666666667 50.6390625Q71.36979166666667 51.546875 71.36250000000001 52.75Q71.35520833333334 53.953125 71.72708333333334 54.85364583333333Q72.09895833333334 55.75416666666666 72.84635416666667 56.25729166666666Q73.59375 56.760416666666664 74.70937500000001 56.76770833333333Q75.60625 56.782291666666666 76.2515625 56.435937499999994Q76.89687500000001 56.08958333333333 77.27604166666667 55.41875Q77.65520833333333 54.74791666666667 77.76458333333333 53.770833333333336H75.72291666666668V52.545833333333334H79.38333333333334Q79.39791666666667 52.677083333333336 79.40520833333335 52.892187500000006Q79.41250000000001 53.10729166666667 79.41250000000001 53.165625Q79.41250000000001 54.623958333333334 78.85104166666667 55.76875Q78.28958333333334 56.91354166666667 77.21770833333335 57.56614583333334Q76.14583333333334 58.21875 74.621875 58.21875Z M85.21666666666667 58.0V47.5H86.740625V58.0Z M95.74583333333334 58.0V48.936458333333334H92.253125V47.5H100.7625V48.936458333333334H97.26979166666666V58.0Z M105.39999999999999 58.0 108.81249999999999 47.5H111.00729166666666L114.41979166666665 58.0H112.83749999999999L109.69479166666666 48.41875H110.08854166666666L106.98229166666665 58.0ZM107.17187499999999 55.630208333333336V54.20104166666667H112.65520833333332V55.630208333333336Z M120.07812499999999 58.0V47.5H121.60208333333331V56.563541666666666H126.35624999999999V58.0Z"/></svg><a href="mailto:hello@bammdigital.co.uk">hello@bammdigital.co.uk</a><span>© 2026 Bammdigital.</span></div></footer>
+<script src="/assets/three.min.js"></script>
+<script>
+{
+/* deliverable drawings */
+const T=(x,y,t,a='')=>`<text x="${x}" y="${y}" ${a}>${t}</text>`,$=i=>document.getElementById(i);
+const N=[['Website',60,60],['Inbox',60,205],['Bookings',60,350],['CRM',310,60],['Accounts',310,350],['Payments',560,60],['Stock',560,205],['Reports',560,350]];
+$('k1').innerHTML=N.map(([t,x,y])=>{const cx=x+70,cy=y+25,s=x<300?1:x>400?-1:0;return `<path d="${s?`M${cx+s*70} ${cy}H${380-s*110}V230H${380-s*40}`:`M${cx} ${y<200?y+50:y}V${y<200?190:270}`}" fill="none" stroke="#0b1628" stroke-width="1.5"/>`}).join('')+N.map(([t,x,y])=>`<rect x="${x}" y="${y}" width="140" height="50" rx="4" fill="#fff"/>`+T(x+16,y+31,t)).join('')+'<rect x="340" y="190" width="80" height="80" rx="4" fill="#00c2b8"/>';
+$('k2').innerHTML=[['Orders to accounts',380,'3.5'],['Invoice chasing',271,'2.5'],['Monday report',217,'2.0'],['Client setup',217,'2.0']].map(([t,w,h],i)=>T(40,62+i*80,t)+T(480,62+i*80,h+' h','class="m" text-anchor="end"')+`<rect x="40" y="${74+i*80}" width="${w*1.15}" height="16" fill="${i?'#0b1628':'#00c2b8'}"/>`).join('');
+$('k3').innerHTML=['Connect website to accounts','Automate invoice reminders','Generate the Monday report','Drop the duplicate CRM'].map((t,i)=>`<rect x="${40+i*18}" y="${40+i*78}" width="${440-i*36}" height="62" rx="4" fill="${i?'#fff':'#0b1628'}"/>`+T(60+i*18,77+i*78,t,i?'':'style="fill:#fff"')).join('');
+$('k4').innerHTML=[0,30,60,90].map((d,i)=>`<path d="M${50+i*220} 60V350" stroke="#b9b8ae"/>`+T(i===3?705:56+i*220,46,'Day '+d,'class="m"'+(i===3?' text-anchor="end"':''))).join('')+[['Integrations',50,300],['Invoice automation',220,250],['Reporting',360,210],['Handover and training',500,210]].map(([t,x,w],i)=>`<rect x="${x}" y="${78+i*68}" width="${w}" height="46" rx="4" fill="${i===3?'#00c2b8':'#0b1628'}"/>`+T(x+14,107+i*68,t,i===3?'':'style="fill:#fff"')).join('');
+/* stages: the logo fills in as the work progresses */
+const C=[[0,0],[1,0],[0,1],[2,1],[0,2],[0,3],[2,3],[0,4],[1,4],[1,2]];
+$('stages').innerHTML=[['Diagnose','Interviews and shadowing across the team, in the first week.',3],['Map','Systems map, waste log and ranked fixes, in the second.',6],['Build','Integrations first, then AI on the repeat work.',9],['Hand over','Runbooks and training, so it runs without us.',10]].map(([h,p,n])=>`<li><svg viewBox="0 0 58 58" aria-hidden="true">${C.map(([x,y],i)=>`<rect x="${x*12}" y="${y*12}" width="10" height="10" rx="1" fill="${i<n?(i===9?'#00c2b8':'#0b1628'):'#dddcd3'}"/>`).join('')}</svg><h3>${h}</h3><p>${p}</p></li>`).join('');
+const hd=$('hd'),sol=$('solid');
+const head=()=>{const r=sol.getBoundingClientRect();hd.classList.toggle('on',r.top<40&&r.bottom>40);hd.classList.toggle('dk',r.bottom<=0)};addEventListener('scroll',head,{passive:true});head();
+}
+</script>
+<script>
+{
+/* the scene */
+const cv=document.getElementById('gl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){document.body.classList.add('nogl')}
+if(R)(async()=>{
+await Promise.race([document.fonts.load('700 60px Manrope'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.VSMShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.z=17;S.background=new THREE.Color(0x0b1628);
+/* studio reflections: three softboxes in a dark room */
+{const e=new THREE.Scene(),box=(w,h,x,y,z,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+e.background=new THREE.Color(0x0d1a30);box(8,5,-5,7,5,0xffffff,5);box(3,9,9,1,3,0x9fd8ff,2.4);box(9,2,0,-8,4,0x00c2b8,1.2);
+const p=new THREE.PMREMGenerator(R);S.environment=p.fromScene(e,.03).texture}
+const key=new THREE.DirectionalLight(0xfff4e6,2.6);key.position.set(-6,9,11);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=9;key.shadow.blurSamples=20;key.shadow.bias=-.0006;Object.assign(key.shadow.camera,{left:-13,right:13,top:11,bottom:-11,far:45});S.add(key,new THREE.HemisphereLight(0x9db8e6,0x1b2f52,1.5));
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(90,60),new THREE.MeshStandardMaterial({color:0x122544,roughness:.95,envMapIntensity:.3}));wall.position.z=-3.2;wall.receiveShadow=true;S.add(wall);
+const glow=new THREE.PointLight(0x00ff9c,0,16,1.5);
+/* block: rounded square with bevelled edges */
+const sh=new THREE.Shape(),a=.44,r=.1;sh.moveTo(-a+r,-a);sh.lineTo(a-r,-a);sh.quadraticCurveTo(a,-a,a,-a+r);sh.lineTo(a,a-r);sh.quadraticCurveTo(a,a,a-r,a);sh.lineTo(-a+r,a);sh.quadraticCurveTo(-a,a,-a,a-r);sh.lineTo(-a,-a+r);sh.quadraticCurveTo(-a,-a,-a+r,-a);
+const geo=new THREE.ExtrudeGeometry(sh,{depth:.86,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:5,curveSegments:8});geo.center();
+const pale=new THREE.MeshPhysicalMaterial({color:0xf0eee6,roughness:.36,clearcoat:.5,clearcoatRoughness:.3}),teal=new THREE.MeshPhysicalMaterial({color:0x00c2b8,emissive:0x00a59c,emissiveIntensity:.35,roughness:.25,clearcoat:1,clearcoatRoughness:.12});
+const label=t=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#0b1628';let f=112;do{x.font='700 '+(f-=2)+'px Manrope,sans-serif'}while(x.measureText(t).width>410);x.fillText(t,46,456);const q=new THREE.CanvasTexture(c);q.colorSpace=THREE.SRGBColorSpace;q.anisotropy=8;const m=new THREE.Mesh(new THREE.PlaneGeometry(.94,.94),new THREE.MeshBasicMaterial({map:q,transparent:true,depthWrite:false}));m.position.z=.492;return m};
+const names=['Website','CRM','Inbox','Accounts','Bookings','Stock','Payments','Payroll','Reports'];
+const cell=[[0,0],[1,0],[0,1],[2,1],[0,2],[0,3],[2,3],[0,4],[1,4],[1,2]];
+/* loose positions: x, y, z, rx, ry, rz */
+const loose=[[-1.9,2.55,-.8,.5,.7,.3],[1.2,2.35,.6,-.4,-.6,-.25],[3.3,1.5,-1,.3,-.8,.5],[-.7,1.1,1.8,.25,.55,-.15],[2.2,.2,1.1,-.5,.5,.35],[-2.5,-.35,.2,.6,-.4,-.5],[.2,-1.4,-.6,-.3,.9,.2],[3.05,-1.6,.5,.4,-.5,-.35],[1.7,-2.75,1.2,.35,.6,.45],[-1.2,-2.9,-1.6,.8,.8,.2]];
+const E3=(x,y,z)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z)),V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const root=new THREE.Group();S.add(root);
+const B=cell.map(([x,y],i)=>{const g=new THREE.Group(),m=new THREE.Mesh(geo,i===9?teal:pale);m.castShadow=m.receiveShadow=true;g.add(m);if(i<9)g.add(label(names[i]));else g.add(glow);root.add(g);
+ const L=loose[i],an=Math.PI/2-i/9*Math.PI*2;
+ const home=V((x-1)*1.13,(2-y)*1.13,0);
+ return{g,i,pos:[V(L[0],L[1],L[2]),V(L[0]*.78,L[1]*.86,L[2]*1.2),i===9?V(0,0,0):V(Math.cos(an)*2.95,Math.sin(an)*2.95,0),home,home],rot:[E3(L[3],L[4],L[5]),E3(-L[4]*.7,L[3],-L[5]),E3(0,0,0),E3(0,0,0),E3(0,0,0)]}});
+glow.position.z=-1.5;
+/* wires */
+const wire=(p,c)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(29*3),3));const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:c,transparent:true}));l.frustumCulled=false;root.add(l);return{p,l}};
+const mess=[[0,3],[1,3],[2,4],[0,6],[5,3],[6,8],[4,7],[8,3],[5,6],[2,1],[7,8],[0,5],[1,4]].map(p=>wire(p,0xb9c7dc)),hub=names.map((_,i)=>wire([i,9],0x00c2b8));
+const put=({p,l},bend)=>{const A=B[p[0]].g.position,Z=B[p[1]].g.position,q=l.geometry.attributes.position;for(let k=0;k<29;k++){const t=k/28,s=Math.sin(Math.PI*t)*bend;q.setXYZ(k,A.x+(Z.x-A.x)*t+s*((p[0]*7+p[1])%5-2)*.45,A.y+(Z.y-A.y)*t-s*.9,A.z+(Z.z-A.z)*t+s*((p[0]+p[1])%3-1)*.7)}q.needsUpdate=true};
+const cl=x=>Math.min(1,Math.max(0,x)),ss=x=>(x=cl(x),x*x*x*(x*(6*x-15)+10)),mix=(a,b,t)=>a+(b-a)*t;
+let W=0,H=0,wide=true,vis=true;const size=()=>{W=innerWidth;H=innerHeight;wide=W/H>1.05;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()};
+let raf=0,p=null,mx=0,my=0,sx=0,sy=0;
+const st=[...document.querySelectorAll('.st')],end=document.querySelector('.end'),sol=document.getElementById('solid');
+const goal=()=>{if(end.getBoundingClientRect().top<innerHeight)return 4;const y=scrollY+innerHeight*.5;let i=0;for(;i<3;i++){const m0=st[i].offsetTop+st[i].offsetHeight-innerHeight*.5,m1=st[i+1].offsetTop+st[i+1].offsetHeight-innerHeight*.5;if(y<m1)return i+cl((y-m0)/(m1-m0))}return 3};
+/* where the group sits on screen for each stop: x, y, scale, turn */
+const place=()=>{const hw=Math.tan(Math.PI/12)*17*W/H;return wide?[[hw*.485,.1,1,-.12],[hw*.47,.1,1,.1],[hw*.47,-.25,1,0],[hw*.5,-.2,1.08,-.45],[hw*.5,1.05,.8,-.42]]:[[0,2,Math.min(.72,hw/4.3),-.1],[0,1.7,Math.min(.72,hw/4),.1],[0,1.55,Math.min(.72,hw/3.6),0],[0,1.6,.74,-.42],[0,1.75,.66,.42]]};
+function frame(now){raf=0;const g=goal();if(p===null||still||g===4&&p<3.9||g<4&&p>3.95)p=g;else p+=(g-p)*.09;
+ const i=Math.min(3,Math.floor(p)),f=p-i,t=still?0:now/1000,P=place();
+ sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
+ const u=ss(f),A=P[i],Z=P[i+1]||A;root.position.set(mix(A[0],Z[0],u),mix(A[1],Z[1],u),0);if(p===4)root.position.y-=end.getBoundingClientRect().top/H*9.11;root.scale.setScalar(mix(A[2],Z[2],u));root.rotation.set(sy*.12,mix(A[3],Z[3],u)+sx*.16,0);
+ const free=1-ss(p/2);
+ B.forEach(b=>{const late=b.i===9?.42:(b.i*5%9)/9*.35,e=ss((f-late)/(b.i===9?.58:.65));
+  b.g.position.lerpVectors(b.pos[i],b.pos[i+1],e);if(b.i===9&&i===2)b.g.position.z+=Math.sin(Math.PI*e)*2.6;
+  b.g.quaternion.slerpQuaternions(b.rot[i],b.rot[i+1],e);
+  if(free>0){b.g.position.y+=Math.sin(t*.7+b.i*1.7)*.13*free;b.g.position.x+=Math.cos(t*.5+b.i*2.3)*.08*free;b.g.rotateY(Math.sin(t*.45+b.i)*.16*free);b.g.rotateX(Math.cos(t*.4+b.i*2)*.1*free)}});
+ const om=ss((p-.25)/.6)*(1-ss((p-1.25)/.5)),oh=ss((p-1.7)/.3)*(1-ss((p-2.45)/.4));
+ mess.forEach(w=>{w.l.visible=om>.01;w.l.material.opacity=om*.75;if(om>.01)put(w,1)});hub.forEach(w=>{w.l.visible=oh>.01;w.l.material.opacity=oh;if(oh>.01)put(w,0)});
+ const lit=ss((p-2.7)/.3);glow.intensity=mix(12,60,lit);teal.emissiveIntensity=mix(.15,.45,lit);
+ R.render(S,cam);window.__ready=1;
+ if(vis&&(!still||Math.abs(g-p)>.001))raf=requestAnimationFrame(frame)}
+const kick=()=>{const r=sol.getBoundingClientRect();vis=!(r.top<=0&&r.bottom>=innerHeight)&&!document.hidden;if(vis&&!raf)raf=requestAnimationFrame(frame)};
+addEventListener('resize',()=>{size();kick()});addEventListener('scroll',kick,{passive:true});document.addEventListener('visibilitychange',kick);
+addEventListener('pointermove',e=>{if(!still&&e.pointerType==='mouse'){mx=e.clientX/W*2-1;my=e.clientY/H*2-1}},{passive:true});
+size();kick();
+})();
+}
+</script>
+</body></html>
