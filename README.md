@@ -18,7 +18,13 @@ To preview locally, run `python3 -m http.server` in this folder and open http://
 
 ## Template pages
 
-Every template page posts to one form, "Blog templates" (263552386698070), in the Bammdigital Jotform account. It stores the address and which template was asked for, then sends one email that links to `/your-templates/`. After sending, the reader sees Jotform's own page, so a human check or an error is never hidden. The email is the same for every template, so nobody can use the form to send their own text or links from Bammdigital.
+Every template page sends to one form, "Bammdigital templates (website)" (263554871454061), in the Bammdigital Jotform account, through Jotform's Form Backend. `assets/template.js` shows the download only when Jotform confirms it saved the entry. The key in that file is public and can only add entries to this form. The account's private key must never go in this repo.
+
+Jotform then sends one email that links to `/your-templates/`. The email is the same for every template, so nobody can use the form to send their own text or links from Bammdigital. Keep it that way: no answers from the form in the email.
+
+If JavaScript is off, the page falls back to the older form, "Blog templates" (263552386698070), which also holds entries from before the switch. Don't delete it.
+
+When you change `template.js` or `template.css`, raise the `?v=` number on the template pages so nobody gets an old copy.
 
 To add a template: copy `stock-check/` to a new folder, change the wording, the PDF, `preview.jpg` and the `q6_template` value, then add the template to `your-templates/index.html`. Jotform doesn't need to change.
 
