@@ -7,6 +7,8 @@ Static site, served by GitHub Pages from the root of `main` at bammdigital.co.uk
 - `assets/three.min.js`: three.js r160 (MIT licence), used for the 3D scene
 - `assets/share.jpg`: the image shown when the link is shared
 - `stock-check/`: the weekly stock and purchase check. A reader gives an email address and gets the PDF
+- `dependency-list/` and `pay-sheet/`: the same for two more templates
+- `your-templates/`: every template with a download button. The Jotform email links here. Search engines are asked not to list it
 - `assets/template.css`, `assets/template.js`: shared by every template page
 - `CNAME`: the custom domain. Don't delete it
 
@@ -14,4 +16,6 @@ To preview locally, run `python3 -m http.server` in this folder and open http://
 
 ## Template pages
 
-Each form posts to its own form in the Bammdigital Jotform account, which stores the address and emails the PDF link. To add a template: make a Jotform form with the same questions, copy `stock-check/` to a new folder, then change the wording, the PDF, `preview.jpg`, the form number (three places, plus the comment) and the field names.
+Every template page posts to one form, "Blog templates" (263552386698070), in the Bammdigital Jotform account. It stores the address and which template was asked for, then sends one email that links to `/your-templates/`. The email is the same for every template, so nobody can use the form to send their own text or links from Bammdigital.
+
+To add a template: copy `stock-check/` to a new folder, change the wording, the PDF, `preview.jpg` and the `q6_template` value, then add the template to `your-templates/index.html`. Jotform doesn't need to change.
