@@ -28,6 +28,10 @@ form{margin-top:32px;max-width:520px;display:grid;gap:18px}
 .error{color:#b42318;font-size:16px;font-weight:600}
 .error:empty{display:none}
 .fine{font-size:15px;line-height:1.5;color:#4a5568;max-width:34em}
+#done{margin-top:32px;max-width:32em}
+#done:focus{outline:0}
+#done h2{font-size:clamp(28px,2.8vw,42px);line-height:1.08;letter-spacing:-.04em;font-weight:600}
+#done p{margin:14px 0 24px;overflow-wrap:anywhere}
 .use{background:#0b1628;color:#f5f4ef;padding:clamp(80px,10vw,160px) var(--g)}
 .use>div{max-width:1360px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(32px,6vw,110px)}
 .use h2{font-size:clamp(38px,5vw,80px);line-height:.96;letter-spacing:-.05em;font-weight:600}
